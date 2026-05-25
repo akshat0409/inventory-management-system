@@ -203,9 +203,12 @@
         <button onclick="searchProduct()">
             Search
         </button>
-        <button onclick="loadProducts()">
-            Show All
-        </button>
+        <button onclick="
+        document.getElementById('searchName').value='';
+        loadProducts();
+        ">
+        Show All
+    </button>
     </div>
     <div class="container">
         <h2> Product List</h2>
@@ -320,12 +323,17 @@
         loadProducts();
         loadStats();
     }
-    async function searchProduct() {
-        let name = document.getElementById("searchName").value;
-        let res = await fetch(`/search/${name}`);
-        let data = await res.json();
-        displayProducts(data);
+ async function searchProduct() {
+    let name = document.getElementById("searchName").value;
+    name = name.trim();
+    if (name === "") {
+        loadProducts();
+        return;
     }
+    let res = await fetch(`/search/${name}`);
+    let data = await res.json();
+    displayProducts(data);
+}
     async function loadStats() {
         let res = await fetch("/stats");
         let data = await res.json();
