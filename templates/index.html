@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title> Inventory Management System</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: midnightblue;
+            color: whitesmoke;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 38px;
+            color: white;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            background: rgb(25, 25, 45);
+            padding: 25px;
+            margin: 20px auto;
+            border-radius: 15px;
+            width: 85%;
+            box-shadow: 0px 5px 15px black;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            font-size: 22px;
+            color: lightcyan;
+        }
+
+        .input-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        input {
+            flex: 1;
+            min-width: 180px;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: slategray;
+            color: white;
+            font-size: 15px;
+        }
+
+        input::placeholder {
+            color: gainsboro;
+        }
+
+        input:focus {
+            outline: 2px solid deepskyblue;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 10px;
+            background: royalblue;
+            color: white;
+            cursor: pointer;
+            font-size: 15px;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.03);
+            background: dodgerblue;
+        }
+
+        .delete-btn {
+            background: crimson;
+        }
+
+        .delete-btn:hover {
+            background: firebrick;
+        }
+
+        .stats {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            flex: 1;
+            min-width: 200px;
+            background: slategray;
+            padding: 20px;
+            border-radius: 14px;
+            text-align: center;
+        }
+
+        .card h3 {
+            color: whitesmoke;
+            margin-bottom: 10px;
+        }
+
+        .card h1 {
+            font-size: 40px;
+            color: cyan;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        th {
+            background: royalblue;
+            padding: 14px;
+            color: white;
+        }
+
+        td {
+            padding: 14px;
+            text-align: center;
+            border-bottom: 1px solid slategray;
+        }
+
+        tr:hover td {
+        }
+
+        .low {
+            color: tomato;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: lightgray;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+    <h1> Inventory Management System</h1>
+    <div class="container">
+        <h2> Inventory Statistics</h2>
+        <div class="stats">
+            <div class="card">
+                <h3>Total Products</h3>
+                <h1 id="totalProducts">0</h1>
+            </div>
+            <div class="card">
+                <h3>Total Quantity</h3>
+                <h1 id="totalQuantity">0</h1>
+            </div>
+            <div class="card">
+                <h3>Low Stock</h3>
+                <h1 id="lowStock">0</h1>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <h2>Add Product</h2>
+        <div class="input-group">
+            <input id="id" placeholder="Product ID">
+            <input id="name" placeholder="Product Name">
+            <input id="category" placeholder="Category">
+            <input id="qty" placeholder="Quantity">
+        </div>
+        <button onclick="addProduct()">
+            Add Product
+        </button>
+    </div>
+    <div class="container">
+        <h2>Sell Product</h2>
+        <div class="input-group">
+            <input id="sellId" placeholder="Product ID">
+            <input id="sellQty" placeholder="Quantity">
+        </div>
+        <button onclick="sellProduct()">
+            Sell Product
+        </button>
+    </div>
+    <div class="container">
+        <h2> Search Product</h2>
+        <div class="input-group">
+            <input id="searchName" placeholder="Search Product">
+        </div>
+        <button onclick="searchProduct()">
+            Search
+        </button>
+        <button onclick="loadProducts()">
+            Show All
+        </button>
+    </div>
+    <div class="container">
+        <h2> Product List</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Quantity</th>
+                    <th>Created At</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="table">
+            </tbody>
+        </table>
+    </div>
+    <footer>
+    TYAGI
+    </footer>
+</body>
+</html>
