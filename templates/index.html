@@ -227,5 +227,119 @@
     <footer>
     TYAGI
     </footer>
+    <script>
+    async function addProduct() {
+        let product = {
+            id: parseInt(document.getElementById("id").value),
+            name: document.getElementById("name").value,
+            category: document.getElementById("category").value,
+            qty: parseInt(document.getElementById("qty").value)
+        };
+        let res = await fetch("/add", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(product)
+        });
+        let data = await res.json();
+        alert(data.message || data.error);
+        loadProducts();
+        loadStats();
+        document.getElementById("id").value = "";
+        document.getElementById("name").value = "";
+        document.getElementById("category").value = "";
+        document.getElementById("qty").value = "";
+    }
+    async function sellProduct() {
+        let product = {
+            id: parseInt(document.getElementById("sellId").value),
+            qty: parseInt(document.getElementById("sellQty").value)
+        };
+        let res = await fetch("/sell", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(product)
+        });
+        let data = await res.json();
+        alert(data.message || data.error);
+        loadProducts();
+        loadStats();
+        document.getElementById("sellId").value = "";
+        document.getElementById("sellQty").value = "";
+    }
+    async function loadProducts() {
+        let res = await fetch("/products");
+        let data = await res.json();
+        displayProducts(data);
+    }
+    function displayProducts(data) {
+        let table = document.getElementById("table");
+        table.innerHTML = "";
+        if (data.length === 0) {
+            table.innerHTML = `
+                <tr>
+                    <td colspan="6">
+                        No products found
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+        data.forEach(product => {
+            let qtyClass = product.qty <= 5 ? "low" : "";
+            table.innerHTML += `
+                <tr>
+                    <td>${product.id}</td>
+                    <td>${product.name}</td>
+                    <td>${product.category}</td>
+                    <td class="${qtyClass}">
+                        ${product.qty}
+                    </td>
+                    <td>${product.created_at}</td>
+                    <td>
+                        <button 
+                            class="delete-btn"
+                            onclick="deleteProduct(${product.id})"
+                        >
+                            Delete
+                        </button>
+                    </td>
+                </tr>
+            `;
+        });
+    }
+    async function deleteProduct(id) {
+        let res = await fetch(`/delete/${id}`, {
+            method: "DELETE"
+        });
+        let data = await res.json();
+        alert(data.message || data.error);
+        loadProducts();
+        loadStats();
+    }
+    async function searchProduct() {
+        let name = document.getElementById("searchName").value;
+        let res = await fetch(`/search/${name}`);
+        let data = await res.json();
+        displayProducts(data);
+    }
+    async function loadStats() {
+        let res = await fetch("/stats");
+        let data = await res.json();
+        document.getElementById("totalProducts").innerText =
+            data.total_products;
+        document.getElementById("totalQuantity").innerText =
+            data.total_quantity;
+        document.getElementById("lowStock").innerText =
+        data.low_stock_products;
+    }
+    window.onload = function () {
+        loadProducts();
+        loadStats();
+    };
+</script>
 </body>
 </html>
